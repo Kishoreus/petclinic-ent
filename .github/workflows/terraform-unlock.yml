@@ -40,4 +40,5 @@ jobs:
             -backend-config="dynamodb_table=$TF_LOCK_TABLE" \
             -backend-config="region=$AWS_REGION"
       - name: Force unlock
+        working-directory: terraform/environments/dev
         run: terraform force-unlock -force 93112c85-268a-76cb-94a8-fbb0a69e08a1
