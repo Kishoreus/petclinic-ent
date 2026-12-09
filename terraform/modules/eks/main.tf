@@ -1,3 +1,4 @@
+
 # Wraps the community EKS module so the rest of the codebase only ever talks
 # to modules/eks - if the underlying module version or implementation changes,
 # nothing outside this file needs to know.
@@ -6,8 +7,8 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 21.25.0"
 
-  name    = var.cluster_name
-  kubernetes_version = var.cluster_version
+  name                = var.cluster_name
+  kubernetes_version  = var.cluster_version
 
   endpoint_public_access = var.cluster_endpoint_public_access
 
@@ -15,6 +16,24 @@ module "eks" {
   subnet_ids = var.subnet_ids
 
   enable_irsa = var.enable_irsa
+
+  # ---------------------------------------------------------
+  # EKS Managed Add-ons
+  # ---------------------------------------------------------
+  addons = {
+    vpc-cni = {
+      most_recent    = true
+      before_compute = true
+    }
+
+    kube-proxy = {
+      most_recent = true
+    }
+
+    coredns = {
+      most_recent = true
+    }
+  }
 
   # Required so IAM principals (like our CI user) can be granted cluster
   # access via the modern EKS Access Entries API.
